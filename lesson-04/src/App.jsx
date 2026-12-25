@@ -1,9 +1,9 @@
+
 import { useState } from "react";
 import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
 import { movies } from "./data/movies.js";
-
+import Footer from "./components/Footer.jsx";
 function App() {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [selectedGenre, setSelectedGenre] = useState("all");
@@ -16,9 +16,11 @@ function App() {
     .filter((genre, index, all) => all.indexOf(genre) === index);
 
   let shownMovies = movies;
+
   if (onlyAvailable) {
     shownMovies = shownMovies.filter(movie => movie.available);
   }
+
   if (selectedGenre !== "all") {
     shownMovies = shownMovies.filter(movie => movie.genre === selectedGenre);
   }
@@ -60,6 +62,7 @@ function App() {
           >
             הכל
           </button>
+
           {genres.map(genre => (
             <button
               key={genre}
@@ -83,8 +86,9 @@ function App() {
             </button>
           </div>
         )}
+       
       </main>
-      <Footer />
+       <Footer />
     </>
   );
 }
